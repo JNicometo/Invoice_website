@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3ERG0M4ZCD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3ERG0M4ZCD');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OwnInvoice Playbook - Complete Feature Guide & Sales Reference</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --brand: #c8a96e;
+      --brand-dark: #b8953e;
+      --navy: #0a0f1e;
+      --navy-mid: #141c30;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --violet: #8B5CF6;
+      --cyan: #06B6D4;
+      --rose: #F43F5E;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: rgba(255,255,255,0.85);
+      background: var(--navy);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { color: var(--brand-dark); text-decoration: underline; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---- HEADER ---- */
+    .playbook-header {
+      padding: 100px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .playbook-header::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .playbook-header .label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--brand);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .playbook-header h1 {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .playbook-header .subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.45);
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .playbook-header .version {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.05);
+      padding: 6px 16px;
+      border-radius: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---- TABLE OF CONTENTS ---- */
+    .toc {
+      padding: 48px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .toc h2 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--brand);
+      margin-bottom: 20px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      transition: all 0.2s;
+    }
+
+    .toc a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.05);
+      text-decoration: none;
+    }
+
+    /* ---- SECTIONS ---- */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .section:nth-child(even) {
+      background: rgba(255,255,255,0.01);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-title .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 32px;
+      max-width: 700px;
+    }
+
+    /* ---- SELLING POINT ---- */
+    .selling-point {
+      background: linear-gradient(135deg, rgba(200,169,110,0.08), rgba(200,169,110,0.02));
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .selling-point strong {
+      color: var(--brand);
+    }
+
+    /* ---- FEATURE GROUPS ---- */
+    .feature-group {
+      margin-bottom: 36px;
+    }
+
+    .feature-group h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    .feature-list li .check {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-list li strong {
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ---- COMPARISON TABLE ---- */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 14px;
+    }
+
+    .comparison-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.35);
+      padding: 12px 16px;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .comparison-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.6);
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .comparison-table .yes { color: var(--emerald); font-weight: 600; }
+    .comparison-table .no { color: rgba(255,255,255,0.2); }
+    .comparison-table .highlight { color: var(--brand); font-weight: 600; }
+
+    /* ---- STATS ROW ---- */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--brand);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ---- KEYBOARD SHORTCUTS TABLE ---- */
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .shortcut {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .shortcut .action {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .shortcut kbd {
+      font-family: 'Inter', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    /* ---- PRICING HIGHLIGHT ---- */
+    .pricing-box {
+      background: var(--navy-mid);
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin: 32px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,110,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,110,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .pricing-box .price {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--white);
+      position: relative;
+    }
+
+    .pricing-box .price-label {
+      font-size: 16px;
+      color: rgba(255,255,255,0.4);
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .pricing-box .price-details {
+      font-size: 14px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 16px;
+      position: relative;
+    }
+
+    /* ---- FOOTER ---- */
+    .playbook-footer {
+      padding: 40px 0;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ---- PRINT ---- */
+    @media print {
+      body { background: white; color: #333; }
+      .playbook-header { padding: 40px 0 20px; }
+      .playbook-header h1 { color: #111; font-size: 32px; }
+      .playbook-header .subtitle { color: #666; }
+      .section-title h2 { color: #111; }
+      .section-desc { color: #666; }
+      .feature-list li { color: #444; }
+      .feature-list li strong { color: #111; }
+      .feature-group h3 { color: #111; }
+      .selling-point { background: #f9f6f0; border-color: #ddd; color: #555; }
+      .selling-point strong { color: #8a6d2b; }
+      .stat-card { border-color: #ddd; }
+      .stat-card .num { color: #8a6d2b; }
+      .stat-card .label { color: #666; }
+      .comparison-table th { color: #666; border-color: #ddd; }
+      .comparison-table td { color: #444; border-color: #eee; }
+      .pricing-box { background: #f9f6f0; border-color: #ddd; }
+      .pricing-box .price { color: #111; }
+      .toc { display: none; }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .playbook-header h1 { font-size: 32px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .shortcut-grid { grid-template-columns: 1fr; }
+      .comparison-table { font-size: 12px; }
+      .comparison-table td, .comparison-table th { padding: 8px 10px; }
+      .pricing-box .price { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="playbook-header">
+    <div class="container">
+      <div class="label">Internal Reference</div>
+      <h1>OwnInvoice Playbook</h1>
+      <p class="subtitle">Complete feature guide, selling points, and product reference for OwnInvoice by Grit Software.</p>
+      <div class="version">Updated March 2026 &middot; v1.0</div>
+    </div>
+  </header>
+
+  <!-- ==================== QUICK REFERENCE ==================== -->
+  <div class="section" id="quick-ref" style="padding: 40px 0 24px;">
+    <div class="container">
+      <div style="background: linear-gradient(135deg, rgba(200,169,110,0.1), rgba(200,169,110,0.04)); border: 1px solid rgba(200,169,110,0.25); border-radius: 16px; padding: 36px 40px;">
+        <h2 style="font-size: 22px; color: var(--brand); margin: 0 0 6px; letter-spacing: 1px; text-transform: uppercase;">Quick Reference — Read Before Every Call</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px;">
+          <div>
+            <h3 style="font-size: 16px; color: var(--white); margin: 0 0 10px;">The Pitch</h3>
+            <p style="color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.7; margin: 0;">OwnInvoice is professional invoicing software you buy once for <strong style="color: var(--brand);">$99</strong> and own forever. No subscriptions, no monthly fees, no per-invoice charges. It runs on your desktop — your data stays on your machine, not someone else's cloud.</p>
+          </div>
+          <div>
+            <h3 style="font-size: 16px; color: var(--white); margin: 0 0 10px;">Three Differentiators</h3>
+            <div style="color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.9;">
+              <div><strong style="color: var(--white);">1. One-time $99 — no subscription.</strong> Pays for itself in 3–5 months vs. FreshBooks/QuickBooks, then it's free forever.</div>
+              <div><strong style="color: var(--white);">2. 100% offline &amp; private.</strong> Data lives on their computer. No cloud dependency, no third-party access, works without internet.</div>
+              <div><strong style="color: var(--white);">3. Full-featured from day one.</strong> Invoices, quotes, recurring billing, credit notes, 5 payment gateways, email, reports — nothing locked behind tiers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+  <div class="toc">
+    <div class="container">
+      <h2>Contents</h2>
+      <div class="toc-grid">
+        <a href="#quick-ref">Quick Reference</a>
+        <a href="#overview">Product Overview</a>
+        <a href="#selling-points">Key Selling Points</a>
+        <a href="#invoicing">Invoicing</a>
+        <a href="#quotes">Quotes & Conversion</a>
+        <a href="#clients">Client Management</a>
+        <a href="#payments">Payments & Gateways</a>
+        <a href="#email">Email & Reminders</a>
+        <a href="#recurring">Recurring Invoices</a>
+        <a href="#credit-notes">Credit Notes</a>
+        <a href="#saved-items">Saved Items & Products</a>
+        <a href="#reports">Dashboard & Reports</a>
+        <a href="#customization">Customization & Themes</a>
+        <a href="#pdf-print">PDF & Printing</a>
+        <a href="#backup">Backup & Data</a>
+        <a href="#search-nav">Search & Navigation</a>
+        <a href="#licensing">Trial & Licensing</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#comparison">Competitor Comparison</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT OVERVIEW ==================== -->
+  <div class="section" id="overview">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(200,169,110,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h2>Product Overview</h2>
+      </div>
+      <p class="section-desc">OwnInvoice is a professional desktop invoicing application for small businesses and freelancers. It runs locally on Windows and macOS with no internet required for core functionality.</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num">$0/mo</div>
+          <div class="label">Subscription Fees</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">5</div>
+          <div class="label">Payment Gateways</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">100%</div>
+          <div class="label">Offline Capable</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">2</div>
+          <div class="label">Platforms (Win + Mac)</div>
+        </div>
+      </div>
+
+      <div class="feature-group">
+        <h3>What It Does</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Create professional invoices and quotes with customizable templates</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Manage clients, products, and payment records in one place</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Accept payments via Stripe, PayPal, Square, GoCardless, and Authorize.Net</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Email invoices and payment reminders directly from the app</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Export to PDF, print, and manage recurring billing</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>All data stored locally on the user's machine &mdash; no cloud dependency</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Who It's For</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Freelancers</strong> &mdash; designers, developers, consultants, photographers</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Small businesses</strong> &mdash; contractors, agencies, repair shops, salons</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Service providers</strong> &mdash; IT, cleaning, landscaping, tutoring</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Privacy-focused users</strong> &mdash; anyone who doesn't want data in the cloud</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KEY SELLING POINTS ==================== -->
+  <div class="section" id="selling-points">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(245,158,11,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h2>Key Selling Points</h2>
+      </div>
+
+      <div class="selling-point">
+        <strong>1. One-Time Purchase, Yours Forever.</strong> No monthly fees, no annual renewals, no "your trial has ended" surprises. Pay once, use it for life. Lifetime updates included.
+      </div>
+      <div class="selling-point">
+        <strong>2. 100% Offline.</strong> Works without internet. No cloud sync, no servers to go down, no outages. Your invoicing never stops because someone else's server crashed.
+      </div>
+      <div class="selling-point">
+        <strong>3. Your Data Stays Yours.</strong> All data is stored locally on the user's machine. We never see it, touch it, or store it. No data harvesting, no analytics on their business.
+      </div>
+      <div class="selling-point">
+        <strong>4. Five Payment Gateways Built In.</strong> Stripe, PayPal, Square, GoCardless, and Authorize.Net. Generate payment links, process cards, and automatically record payments when clients pay.
+      </div>
+      <div class="selling-point">
+        <strong>5. Complete Invoice-to-Payment Workflow.</strong> Create a quote &rarr; convert to invoice &rarr; email to client &rarr; client pays via link &rarr; payment auto-recorded. Full cycle, zero manual steps.
+      </div>
+      <div class="selling-point">
+        <strong>6. Works on Both Platforms.</strong> One license covers Windows and macOS. Same app, same features, no platform tax.
+      </div>
+      <div class="selling-point">
+        <strong>7. No Account Required.</strong> No signup, no login, no email verification. Download, install, use. The trial lets them try everything before buying.
+      </div>
+      <div class="selling-point">
+        <strong>8. Professional Output.</strong> Customizable invoice templates with multiple themes, fonts, colors. PDFs look polished enough for enterprise clients.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INVOICING ==================== -->
+  <div class="section" id="invoicing">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(6,182,212,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h2>Invoicing</h2>
+      </div>
+      <p class="section-desc">Full-featured invoice creation, management, and tracking with customizable numbering, statuses, and bulk operations.</p>
+
+      <div class="feature-group">
+        <h3>Invoice Creation & Editing</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Auto-generated invoice numbers</strong> with customizable prefix, suffix, and starting number (e.g., INV-000001)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Client selection with search</strong> &mdash; autocomplete dropdown with inline client creation</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Line items</strong> with item number, description, quantity, rate, and per-line discounts (% or fixed)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Saved item lookup</strong> &mdash; search by name or SKU to auto-fill line items</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Tax configuration</strong> &mdash; customizable tax rate and label</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Due date auto-calculation</strong> from configurable default due days</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Custom notes and payment terms</strong> per invoice</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Invoice Management</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Status tracking:</strong> Draft, Pending, Paid, Overdue</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Bulk operations:</strong> batch status update, batch archive, batch delete</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Search and filter</strong> by client, status, date range</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Combined "All" view</strong> showing both invoices and quotes with type badges</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Paginated lists</strong> with configurable items per page</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Archive system:</strong> soft-delete with restore capability</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>CSV import</strong> with downloadable template and auto-creation of clients/items</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Preview mode</strong> with edit, print, PDF download, and email from one screen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUOTES ==================== -->
+  <div class="section" id="quotes">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(139,92,246,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+        <h2>Quotes & Conversion</h2>
+      </div>
+      <p class="section-desc">Full quote lifecycle from creation to invoice conversion.</p>
+
+      <div class="selling-point">
+        <strong>Sell this:</strong> "Create a quote, send it to your client. When they approve, convert it to an invoice with one click &mdash; no retyping anything."
+      </div>
+
+      <div class="feature-group">
+        <h3>Features</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Dedicated quote form</strong> with its own numbering sequence (QUO-000001)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Quote statuses:</strong> Draft, Sent, Accepted, Rejected</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>One-click conversion</strong> to invoice (creates invoice with "Pending" status)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Email quotes</strong> as PDF attachments</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Quote preview</strong> with print, PDF export, edit, and email</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Archive and restore</strong> quotes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLIENT MANAGEMENT ==================== -->
+  <div class="section" id="clients">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(16,185,129,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h2>Client Management</h2>
+      </div>
+      <p class="section-desc">Full CRM-style client database with contact details, addresses, billing preferences, and history.</p>
+
+      <div class="feature-group">
+        <h3>Client Records</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Comprehensive contact info:</strong> name, email, phone, website, industry, company size</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Customer numbers</strong> with uniqueness enforcement</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Multi-address support:</strong> billing, shipping, and custom-labeled addresses</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Tax management:</strong> tax ID, tax exemption flag</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Credit management:</strong> credit limit and current balance tracking</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Account manager assignment</strong> and preferred payment method</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Client tags</strong> for organization</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Default discount rate</strong> per client</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Language and currency preferences</strong> per client</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>CSV import</strong> for bulk client onboarding</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Client statistics:</strong> invoice count, total revenue, payment history</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAYMENTS ==================== -->
+  <div class="section" id="payments">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(245,158,11,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h2>Payments & Gateways</h2>
+      </div>
+      <p class="section-desc">Five integrated payment gateways, manual payment recording, and automatic status updates when clients pay.</p>
+
+      <div class="selling-point">
+        <strong>Sell this:</strong> "Send an invoice with a payment link. Client clicks, pays with their card or bank account, and the invoice automatically marks as paid. No chasing. No manual entry."
+      </div>
+
+      <div class="feature-group">
+        <h3>Payment Gateways</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Stripe</strong> &mdash; payment links, direct card charges, webhook auto-recording</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>PayPal</strong> &mdash; payment link generation</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Square</strong> &mdash; payment links with location ID support</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>GoCardless</strong> &mdash; ACH/SEPA bank transfers</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Authorize.Net</strong> &mdash; enterprise payment processing</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Payment Tracking</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Record manual payments (cash, check, bank transfer)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Multiple partial payments per invoice</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Auto-update status to "Paid" when fully paid</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Payment history and remaining balance per invoice</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Reference numbers and transaction ID storage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EMAIL & REMINDERS ==================== -->
+  <div class="section" id="email">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(244,63,94,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h2>Email & Reminders</h2>
+      </div>
+      <p class="section-desc">Send invoices, quotes, and payment reminders directly from the app using any SMTP provider.</p>
+
+      <div class="feature-group">
+        <h3>Email System</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>SMTP configuration</strong> &mdash; works with Gmail, Outlook, custom mail servers</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Customizable email templates</strong> with merge fields ({invoice_number}, {client_name}, {total}, etc.)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>PDF attachment</strong> &mdash; invoices and quotes attached automatically</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>CC/BCC support</strong> and per-email subject/body override</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Test email</strong> function to verify SMTP setup</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Payment Reminders</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Customizable reminder templates</strong> &mdash; set trigger days (e.g., 3 days before due)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Automated reminder scheduling</strong> via cron jobs</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Reminder history</strong> &mdash; track what was sent and when</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Manual trigger</strong> for one-off reminders</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECURRING INVOICES ==================== -->
+  <div class="section" id="recurring">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(6,182,212,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        </div>
+        <h2>Recurring Invoices</h2>
+      </div>
+      <p class="section-desc">Set up templates and automatically generate invoices on a schedule.</p>
+
+      <div class="feature-group">
+        <h3>Features</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>7 frequency options:</strong> daily, weekly, bi-weekly, monthly, quarterly, semi-annual, annual</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Start/end date control</strong> for time-bound billing</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Multiple line items</strong> per recurring template</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Enable/disable</strong> individual recurring invoices</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Generation tracking</strong> &mdash; last generated date and history</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CREDIT NOTES ==================== -->
+  <div class="section" id="credit-notes">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(244,63,94,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h2>Credit Notes</h2>
+      </div>
+      <p class="section-desc">Issue credit notes linked to specific invoices for refunds, adjustments, and corrections.</p>
+
+      <div class="feature-group">
+        <h3>Features</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Generate credit notes linked to existing invoices</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Customizable credit note numbering</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Multiple line items with quantities and rates</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Reason and date tracking</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Partial or full credit support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SAVED ITEMS ==================== -->
+  <div class="section" id="saved-items">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(139,92,246,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h2>Saved Items & Products</h2>
+      </div>
+      <p class="section-desc">Product and service library for quick invoice line item entry.</p>
+
+      <div class="feature-group">
+        <h3>Features</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>SKU and item number</strong> with uniqueness enforcement</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Category organization:</strong> General, Consulting, Development, Design, Marketing, Support</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Pricing details:</strong> rate, cost price, markup percentage</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Product details:</strong> barcode, unit of measure, taxable flag</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>SKU lookup</strong> for instant line item population on invoices</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>CSV import/export</strong> for bulk product management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD & REPORTS ==================== -->
+  <div class="section" id="reports">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(245,158,11,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </div>
+        <h2>Dashboard & Reports</h2>
+      </div>
+      <p class="section-desc">Real-time business metrics and exportable reports.</p>
+
+      <div class="feature-group">
+        <h3>Dashboard Metrics</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Total revenue, month-to-date revenue, average invoice value</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Invoice counts by status (paid, pending, overdue)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Outstanding balance</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Recent invoices preview</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Reports</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Monthly revenue trends</strong> &mdash; line chart, last 12 months</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Revenue by client</strong> &mdash; bar chart</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Invoice status breakdown</strong> &mdash; pie chart</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Top clients</strong> by revenue</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Date range filtering</strong> and CSV export</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMIZATION ==================== -->
+  <div class="section" id="customization">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(139,92,246,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </div>
+        <h2>Customization & Themes</h2>
+      </div>
+      <p class="section-desc">Deep customization of invoice appearance, company branding, and application theme.</p>
+
+      <div class="feature-group">
+        <h3>Invoice Appearance</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Multiple invoice templates (modern, classic)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom colors: primary, secondary, accent, header, text</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Font selection for headings and body text</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Table style options: striped, bordered, minimal</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Spacing options: compact, normal, spacious</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Corner radius and border style customization</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Toggle display of: item numbers, SKU, tax breakdown, payment terms, client fields</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Company Branding</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Logo upload</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Company name, email, phone, website, address, tax ID, business registration</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Bank/payment details display on invoices</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom invoice footer</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>App Theme</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Dark mode (off, on, system preference)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>PDF page size: Letter, A4, Legal</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>PDF margin size: small, normal, large</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PDF & PRINTING ==================== -->
+  <div class="section" id="pdf-print">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(16,185,129,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </div>
+        <h2>PDF & Printing</h2>
+      </div>
+      <ul class="feature-list">
+        <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Save invoices and quotes as PDF with custom file naming</li>
+        <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Configurable page size and margins</li>
+        <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Print directly from preview with print-optimized styling</li>
+        <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Full HTML preview before export</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== BACKUP & DATA ==================== -->
+  <div class="section" id="backup">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(6,182,212,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h2>Backup & Data</h2>
+      </div>
+
+      <div class="feature-group">
+        <h3>Backup System</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Scheduled backups:</strong> daily, weekly, or monthly</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Manual backup on demand</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Configurable retention policy (keep N backups)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom backup location</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Full database restore from any backup</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Auto-backup before database migrations</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Import & Export</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>CSV import for invoices, clients, and items</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Downloadable CSV templates</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>CSV export for reports</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Auto-creation of clients/items during invoice import</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Enterprise Database Support</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>SQLite (default, local)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>MySQL, PostgreSQL, MSSQL support</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>SSL/TLS database connections</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SEARCH & NAVIGATION ==================== -->
+  <div class="section" id="search-nav">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(200,169,110,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h2>Search & Navigation</h2>
+      </div>
+
+      <div class="feature-group">
+        <h3>Global Search</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Real-time search across invoices, quotes, clients, and items</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Search by invoice number, client name, email, SKU, customer number</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Categorized results with quick navigation</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Keyboard Shortcuts</h3>
+        <div class="shortcut-grid">
+          <div class="shortcut"><span class="action">Dashboard</span><kbd>Ctrl/Cmd + D</kbd></div>
+          <div class="shortcut"><span class="action">Invoices</span><kbd>Ctrl/Cmd + I</kbd></div>
+          <div class="shortcut"><span class="action">Clients</span><kbd>Ctrl/Cmd + U</kbd></div>
+          <div class="shortcut"><span class="action">New Invoice</span><kbd>Ctrl/Cmd + N</kbd></div>
+          <div class="shortcut"><span class="action">Global Search</span><kbd>Ctrl/Cmd + F</kbd></div>
+          <div class="shortcut"><span class="action">Settings</span><kbd>Ctrl/Cmd + ,</kbd></div>
+          <div class="shortcut"><span class="action">Shortcut Help</span><kbd>Ctrl/Cmd + /</kbd></div>
+          <div class="shortcut"><span class="action">Close / Back</span><kbd>Esc</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRIAL & LICENSING ==================== -->
+  <div class="section" id="licensing">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(200,169,110,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h2>Trial & Licensing</h2>
+      </div>
+
+      <div class="feature-group">
+        <h3>Trial Mode</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>7-day free trial</strong> with all features unlocked</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><strong>Usage limits:</strong> 5 invoices, 5 quotes, 5 clients, 5 saved items</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Recurring invoices and credit notes are disabled entirely in trial — these are paid features.</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>No signup or account required to start</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Trial banner with days remaining countdown</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>License System</h3>
+        <ul class="feature-list">
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>License key format: OWNIV-XXXXX-XXXXX-XXXXX-XXXXX</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Hardware-based machine binding (survives reinstalls)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Server-side validation with offline grace period (7 days)</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>License deactivation for machine transfers</li>
+          <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Encrypted license storage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRICING ==================== -->
+  <div class="section" id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(245,158,11,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h2>Pricing</h2>
+      </div>
+
+      <div class="pricing-box">
+        <div class="price">
+          $99
+        </div>
+        <div class="price-label">One-Time Purchase</div>
+        <div class="price-details">
+          Lifetime license &middot; Free updates forever &middot; Windows + macOS
+        </div>
+      </div>
+
+      <div class="selling-point">
+        <strong>Price comparison:</strong> FreshBooks starts at $19/mo ($228/yr). QuickBooks at $30/mo ($360/yr). OwnInvoice pays for itself in <strong>3&ndash;5 months</strong> vs. any subscription competitor, then it's free forever.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPETITOR COMPARISON ==================== -->
+  <div class="section" id="comparison">
+    <div class="container">
+      <div class="section-title">
+        <div class="icon" style="background: rgba(200,169,110,0.12);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h2>Competitor Comparison</h2>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>OwnInvoice</th>
+            <th>FreshBooks</th>
+            <th>QuickBooks</th>
+            <th>Wave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>One-time purchase</td>
+            <td class="yes">Yes</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+            <td class="no">No (ads)</td>
+          </tr>
+          <tr>
+            <td>Monthly cost</td>
+            <td class="highlight">$0</td>
+            <td>$19+/mo</td>
+            <td>$30+/mo</td>
+            <td>Free*</td>
+          </tr>
+          <tr>
+            <td>Works offline</td>
+            <td class="yes">100%</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Data stored locally</td>
+            <td class="yes">Yes</td>
+            <td class="no">Cloud only</td>
+            <td class="no">Cloud only</td>
+            <td class="no">Cloud only</td>
+          </tr>
+          <tr>
+            <td>Payment gateways</td>
+            <td class="highlight">5</td>
+            <td>2</td>
+            <td>1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Recurring invoices</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+          </tr>
+          <tr>
+            <td>Credit notes</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Quote to invoice conversion</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Custom invoice themes</td>
+            <td class="yes">Yes</td>
+            <td>Limited</td>
+            <td>Limited</td>
+            <td>Limited</td>
+          </tr>
+          <tr>
+            <td>No account required</td>
+            <td class="yes">Yes</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+          </tr>
+          <tr>
+            <td>Client limit</td>
+            <td class="highlight">Unlimited</td>
+            <td>5&ndash;500</td>
+            <td>Varies</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <td>CSV import/export</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td class="yes">Yes</td>
+            <td>Limited</td>
+          </tr>
+          <tr>
+            <td>Windows + macOS</td>
+            <td class="yes">Both</td>
+            <td>Web only</td>
+            <td>Web + desktop</td>
+            <td>Web only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="playbook-footer">
+    <div class="container">
+      <p>&copy; 2026 Grit Software &middot; OwnInvoice Playbook &middot; Internal Reference Document</p>
+      <p style="margin-top: 8px;"><a href="https://gritsoftware.dev/owninvoice">gritsoftware.dev/owninvoice</a> &middot; <a href="mailto:sales@gritsoftware.dev">sales@gritsoftware.dev</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
